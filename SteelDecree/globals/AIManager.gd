@@ -24,12 +24,11 @@ func _ready() -> void:
 func _MainLoop():
 	var SelectedCards: Array = GetHighestBlueCards()
 	if CardManager.CurrentPlayingTeam == "Blue":
-		print("-----------------------------------------------------------------")
+		print("---------------------------------------------------------------------")
 		print("ai cycle begin")
 		#grabs top 5 cards
 		SelectedCards = SelectedCards.slice(0, 5)
-		SelectedCards.shuffle()
-	
+
 		#intial attacking
 		for i in SelectedCards.size():
 			print("AI loop")
@@ -38,13 +37,14 @@ func _MainLoop():
 				SignalManager.AITurnPassoff.emit(SelectedCards[i])
 			else:
 				break
+
 	if CardManager.TurnCount >= 0:
 		for i in CardManager.TurnCount:
-			if CardManager.TurnCount > i:
-				SelectedCards.shuffle()
-				SignalManager.AITurnPassoff.emit(SelectedCards.front())
-			else:
-				break
+			print("---------------------------------------------------------------------")
+			print("Ai Turn Runoff")
+			print(CardManager.TurnCount)
+			SelectedCards.shuffle()
+			SignalManager.AITurnPassoff.emit(SelectedCards.front())
 
 ## not usebale at the moment (maybe)
 func _NewData(send):
