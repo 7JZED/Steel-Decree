@@ -1,8 +1,9 @@
-extends Node
+extends Node2D
 
 var CardList
 var CardListID
 var EnemyBase
+var FriendlyBase
 
 var ActiveCards: Dictionary = {}
 
@@ -20,6 +21,8 @@ func _ready() -> void:
 	for i in get_tree().get_nodes_in_group("Base"):
 		if i.is_in_group("Red"):
 			EnemyBase = i
+		if i.is_in_group("Blue"):
+			FriendlyBase = i
 
 func _MainLoop():
 	var SelectedCards: Array = GetHighestBlueCards()
@@ -39,12 +42,18 @@ func _MainLoop():
 				break
 
 	if CardManager.TurnCount >= 0:
-		for i in CardManager.TurnCount:
+		for turn in CardManager.TurnCount:
 			print("---------------------------------------------------------------------")
 			print("Ai Turn Runoff")
-			print(CardManager.TurnCount)
+			print("turns left" + str(CardManager.TurnCount))
 			SelectedCards.shuffle()
-			SignalManager.AITurnPassoff.emit(SelectedCards.front())
+			for i in GetHighestRedCards():
+				if global_position.distance_squared_to(i.global_position) >= 200:
+					SignalManager.AITurnPassoff.emit(SelectedCards.front())
+					print("chose" + str(i))
+				else:
+					pass
+
 
 ## not usebale at the moment (maybe)
 func _NewData(send):
@@ -72,20 +81,20 @@ func GetHighestRedCards():
 	var PrevHighH = -1
 	var PrevHighNodes = []
 	for node in Nodes:
-		if node.get("CardHealth") > PrevHighH:
-			PrevHighNodes = [node]
-			PrevHighH = node.get("CardHealth")
-		elif node.get("CardHealth") == PrevHighH:
-			PrevHighNodes.append(node)
+		if not node.is_in_group("Base"):
+			if node.get("CardHealth") > PrevHighH:
+				PrevHighNodes = [node]
+				PrevHighH = node.get("CardHealth")
+			elif node.get("CardHealth") == PrevHighH:
+				PrevHighNodes.append(node)
+	print(PrevHighNodes)
 	return PrevHighNodes
 
 func GetHighestBlueCards():
 	var Nodes = get_tree().get_nodes_in_group("Blue")
-	print(get_tree().get_nodes_in_group("Blue"))
 	var PrevHighH = -1
 	var PrevHighNodes = []
 	for node in Nodes:
-		print(node.is_in_group("Base"))
 		if not node.is_in_group("Base"):
 			if node.get("CardHealth") > PrevHighH:
 				PrevHighNodes = [node]
