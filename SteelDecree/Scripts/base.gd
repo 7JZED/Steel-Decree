@@ -14,8 +14,10 @@ signal Selection
 var ReceivingID: int
 
 func _ready() -> void:
+	
 	Selection.connect(_on_area_2d_selection)
 	SignalManager.AttackReceiverSignal.connect(_AttackReceiver)
+	SignalManager.AITurnPassoff.connect(AIInfo)
 	if Team == "Blue":
 		TeamLabel.text = "B"
 		add_to_group("Blue")
@@ -52,3 +54,9 @@ func _unhandled_input(event: InputEvent) -> void:
 	# selects cords
 	if Input.is_action_just_pressed("SelectionMouse"):
 		SelectedCords = get_global_mouse_position()
+
+func AIInfo():
+	for i in AiManager.GetHighestRedCards():
+		if global_position.distance_squared_to(i.global_position) <= 200:
+			AiManager.BaseDangerList.append(i)
+			

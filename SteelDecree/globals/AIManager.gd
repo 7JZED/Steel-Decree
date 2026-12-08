@@ -1,9 +1,10 @@
 extends Node2D
 
-var CardList
+var CardList: Array
 var CardListID
-var EnemyBase
-var FriendlyBase
+var EnemyBase: Node2D
+var FriendlyBase: Node2D
+var BaseDangerList: Array
 
 var ActiveCards: Dictionary = {}
 
@@ -48,12 +49,13 @@ func _MainLoop():
 			print("turns left" + str(CardManager.TurnCount))
 			SelectedCards.shuffle()
 			for i in GetHighestRedCards():
-				if global_position.distance_squared_to(i.global_position) >= 200:
+				if BaseDangerList.size() == 0:
 					SignalManager.AITurnPassoff.emit(SelectedCards.front())
 					print("chose" + str(i))
 				else:
 					pass
 
+#region dont open dis cuh its legacy broooo
 
 ## not usebale at the moment (maybe)
 func _NewData(send):
@@ -69,6 +71,7 @@ func _NewData(send):
 		#print("---------------------------------------------------------------------")
 		#print("NEW AI COLLISION DATA")
 		#print(JSON.stringify(ActiveCards, "\t"))
+#endregion
 
 func _InfoRequest(DataRequested):
 	if DataRequested == "RedHighest":
