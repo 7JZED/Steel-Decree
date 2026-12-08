@@ -42,6 +42,7 @@ func _MainLoop():
 			else:
 				break
 
+## ai turn runoff
 	if CardManager.TurnCount >= 0:
 		for turn in CardManager.TurnCount:
 			print("---------------------------------------------------------------------")
@@ -49,9 +50,10 @@ func _MainLoop():
 			print("turns left" + str(CardManager.TurnCount))
 			SelectedCards.shuffle()
 			for i in GetHighestRedCards():
+				## checks to see if the base is in danger
 				if BaseDangerList.size() == 0:
 					SignalManager.AITurnPassoff.emit(SelectedCards.front())
-					print("chose" + str(i))
+					print("chose" + str(i)+ "to perform next move")
 				else:
 					pass
 
