@@ -90,8 +90,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		$MovementPotentialIndicator.set_point_position(1, $MovementPotentialIndicator.to_local(SelectedCords))
 
 
-	#attacker
-
 # ATTCK MECAHNICS --------------------------------------------------------------
 
 #attacker

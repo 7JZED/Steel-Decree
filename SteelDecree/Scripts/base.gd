@@ -9,13 +9,13 @@ var CardHealth = 50
 var PointDistance: int
 var SelectedCords: Vector2
 
-signal AttackInit
+signal AttackInit(IDOverride: int)
 signal Selection
 var ReceivingID: int
 
 func _ready() -> void:
 	Selection.connect(_on_area_2d_selection)
-	SignalManager.AttackInit.connect(_AttackReceiver)
+	SignalManager.AttackReceiverSignal.connect(_AttackReceiver)
 	if Team == "Blue":
 		TeamLabel.text = "B"
 		add_to_group("Blue")
@@ -38,7 +38,6 @@ func _AttackReceiver(IDOverride: int = -1):
 	elif IDOverride == -1:
 		ReceivingID = await SignalManager.TargetSelect
 	if ReceivingID == CardID and CardManager.AttackingTeam != Team and PointDistance <= 200 or (ReceivingID == CardID):
-		print(CardManager.AttackingNum)
 		CardHealth = CardHealth - CardManager.AttackingNum
 		print("-----------------------------")
 		print("base received damage, now has: " + str(CardHealth) + " health")
