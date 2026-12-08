@@ -38,11 +38,13 @@ func _ready() -> void:
 func _AttackInit():
 	pass
 
+
+#cheats are here
 func _input(event: InputEvent) -> void:
 	# gets mouse position
 	if Input.is_action_just_pressed("SelectionMouse"):
 		SelectedPos = get_global_mouse_position()
-	
+
 	# DEBUG ACTIONS
 	if Input.is_action_just_pressed("DebugTurnAdd"):
 		TurnCount += 1
