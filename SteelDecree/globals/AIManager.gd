@@ -27,9 +27,16 @@ func _ready() -> void:
 
 func _MainLoop():
 	var SelectedCards: Array = GetHighestBlueCards()
-	if CardManager.CurrentPlayingTeam == "Blue":
-		print("---------------------------------------------------------------------")
-		print("ai cycle begin")
+	print("---------------------------------------------------------------------")
+	print("ai cycle begin")
+	if GetHighestBlueCards() == []:
+		print("No cards to work with, spawning cards")
+		CardManager.CreateCard(10, "Num", "Blue", false)
+		SignalManager.ActionPerformed.emit("NewCard")
+		CardManager.CreateCard(10, "Num", "Blue", false)
+		SignalManager.ActionPerformed.emit("NewCard")
+	if GetHighestBlueCards() != []:
+		print("Cards found, starting turn")
 		#grabs top 5 cards
 		SelectedCards = SelectedCards.slice(0, 5)
 
@@ -41,6 +48,12 @@ func _MainLoop():
 				SignalManager.AITurnPassoff.emit(SelectedCards[i])
 			else:
 				break
+		print("No cards to work with, spawning cards")
+		CardManager.CreateCard(10, "Num", "Blue", false)
+		CardManager.CreateCard(10, "Num", "Blue", false)
+		
+		
+		
 
 ## ai turn runoff
 	if CardManager.TurnCount >= 0:
