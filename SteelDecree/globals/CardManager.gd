@@ -143,6 +143,9 @@ func CreateCard(CardNumber: int, Type: String, Team: String = "Blue", LocationOv
 			CardInstance.CardID = 0
 		if Team == "Red":
 			CardInstance.CardID = 1
+	
+	else:
+		print("Wrong card type given, card type:" + str(Type))
 
 func AttackCall(IDOveride: int = -1):
 	SignalManager.AttackInit.emit(IDOveride)
