@@ -1,8 +1,10 @@
-extends Node
+extends Node2D
 
-var CardList
+var CardList: Array
 var CardListID
-var EnemyBase
+var EnemyBase: Node2D
+var FriendlyBase: Node2D
+var BaseDangerList: Array
 
 var ActiveCards: Dictionary = {}
 
@@ -20,16 +22,17 @@ func _ready() -> void:
 	for i in get_tree().get_nodes_in_group("Base"):
 		if i.is_in_group("Red"):
 			EnemyBase = i
+		if i.is_in_group("Blue"):
+			FriendlyBase = i
 
 func _MainLoop():
 	var SelectedCards: Array = GetHighestBlueCards()
 	if CardManager.CurrentPlayingTeam == "Blue":
-		print("-----------------------------------------------------------------")
+		print("---------------------------------------------------------------------")
 		print("ai cycle begin")
 		#grabs top 5 cards
 		SelectedCards = SelectedCards.slice(0, 5)
-		SelectedCards.shuffle()
-	
+
 		#intial attacking
 		for i in SelectedCards.size():
 			print("AI loop")
@@ -38,13 +41,23 @@ func _MainLoop():
 				SignalManager.AITurnPassoff.emit(SelectedCards[i])
 			else:
 				break
+
+## ai turn runoff
 	if CardManager.TurnCount >= 0:
-		for i in CardManager.TurnCount:
-			if CardManager.TurnCount > i:
-				SelectedCards.shuffle()
-				SignalManager.AITurnPassoff.emit(SelectedCards.front())
-			else:
-				break
+		for turn in CardManager.TurnCount:
+			print("---------------------------------------------------------------------")
+			print("Ai Turn Runoff")
+			print("turns left" + str(CardManager.TurnCount))
+			SelectedCards.shuffle()
+			for i in GetHighestRedCards():
+				## checks to see if the base is in danger
+				if BaseDangerList.size() == 0:
+					SignalManager.AITurnPassoff.emit(SelectedCards.front())
+					print("chose" + str(i)+ "to perform next move")
+				else:
+					pass
+
+#region dont open dis cuh its legacy broooo
 
 ## not usebale at the moment (maybe)
 func _NewData(send):
@@ -60,6 +73,7 @@ func _NewData(send):
 		#print("---------------------------------------------------------------------")
 		#print("NEW AI COLLISION DATA")
 		#print(JSON.stringify(ActiveCards, "\t"))
+#endregion
 
 func _InfoRequest(DataRequested):
 	if DataRequested == "RedHighest":
@@ -72,20 +86,20 @@ func GetHighestRedCards():
 	var PrevHighH = -1
 	var PrevHighNodes = []
 	for node in Nodes:
-		if node.get("CardHealth") > PrevHighH:
-			PrevHighNodes = [node]
-			PrevHighH = node.get("CardHealth")
-		elif node.get("CardHealth") == PrevHighH:
-			PrevHighNodes.append(node)
+		if not node.is_in_group("Base"):
+			if node.get("CardHealth") > PrevHighH:
+				PrevHighNodes = [node]
+				PrevHighH = node.get("CardHealth")
+			elif node.get("CardHealth") == PrevHighH:
+				PrevHighNodes.append(node)
+	print(PrevHighNodes)
 	return PrevHighNodes
 
 func GetHighestBlueCards():
 	var Nodes = get_tree().get_nodes_in_group("Blue")
-	print(get_tree().get_nodes_in_group("Blue"))
 	var PrevHighH = -1
 	var PrevHighNodes = []
 	for node in Nodes:
-		print(node.is_in_group("Base"))
 		if not node.is_in_group("Base"):
 			if node.get("CardHealth") > PrevHighH:
 				PrevHighNodes = [node]
