@@ -22,6 +22,11 @@ signal AITurnPassoff
 
 #misc
 var IDNum = 2
+var BackLineR: int = -150
+var BackLineB: int = 1400
+# lambda cuz it kinda made more sense
+var BackLineRange =func():
+	return randi_range(-250, 1500)
 
 #selecttion
 var SelectedPos: Vector2 = Vector2(300, 300)
@@ -47,18 +52,18 @@ func _input(event: InputEvent) -> void:
 
 	# DEBUG ACTIONS
 	if Input.is_action_just_pressed("DebugTurnAdd"):
-		TurnCount += 1
+		TurnCount += 1 # pgup + ctrl + alt
 	if Input.is_action_just_pressed("DebugTurnSub"):
-		TurnCount -= 1
-	if Input.is_action_just_pressed("DebugSwapTeam"):
+		TurnCount -= 1 #pgdwn + ctrl + alt
+	if Input.is_action_just_pressed("DebugSwapTeam"):    #alt + shift + t
 		if CurrentPlayingTeam == "Blue":
 			CurrentPlayingTeam = "Red"
 		elif CurrentPlayingTeam == "Red":
 			CurrentPlayingTeam = "Blue"
-	if Input.is_action_just_pressed("DebugCard"):
+	if Input.is_action_just_pressed("DebugCard"): #middle mouse + shift
 		print(SelectedPos)
 		print(CurrentSelectedCard)
-	
+
 func _NewCard(CNum):
 	if TurnCount > 1:
 		SignalManager.ActionPerformed.emit("NewCard")
@@ -93,7 +98,10 @@ func CreateCard(CardNumber, Type, Team: String = "Blue", LocationOverrideEnable:
 		
 		# puts card at current selection
 		if LocationOverrideEnable == false:
-			CardInstance.global_position = SelectedPos
+			if Team == "Blue":
+				CardInstance.global_position = Vector2(BackLineRange.call(),BackLineB)
+			elif Team == "Red":
+				CardInstance.global_position = Vector2(BackLineRange.call(),BackLineR)
 		if LocationOverrideEnable == true:
 			CardInstance.global_position = LocationOverride
 
