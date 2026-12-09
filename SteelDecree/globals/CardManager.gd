@@ -63,6 +63,8 @@ func _input(event: InputEvent) -> void:
 	if Input.is_action_just_pressed("DebugCard"): #middle mouse + shift
 		print(SelectedPos)
 		print(CurrentSelectedCard)
+	if Input.is_action_just_pressed("DebugSpawn"): #middle mouse + alt
+		CreateCard(10, "Num", CurrentPlayingTeam, true, SelectedPos)
 
 func _NewCard(CNum):
 	if TurnCount > 1:
@@ -91,6 +93,7 @@ func _TurnPass(ActionPerformed: String):
 	print("turn number ", TurnCount)
 
 #reuse funcs
+func CreateCard(CardNumber: int, Type: String, Team: String = "Blue", LocationOverrideEnable: bool = false, LocationOverride: Vector2 = Vector2(0, 0)):
 	if Type == "Num":
 		
 		var CardInstance = NumCard.instantiate()
