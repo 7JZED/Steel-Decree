@@ -26,7 +26,7 @@ var BackLineR: int = -150
 var BackLineB: int = 1400
 # lambda cuz it kinda made more sense
 var BackLineRange =func():
-	return randi_range(-250, 1500)
+	return randi_range(300, 1500)
 
 #selecttion
 var SelectedPos: Vector2 = Vector2(300, 300)
@@ -91,7 +91,6 @@ func _TurnPass(ActionPerformed: String):
 	print("turn number ", TurnCount)
 
 #reuse funcs
-func CreateCard(CardNumber, Type, Team: String = "Blue", LocationOverrideEnable: bool = false, LocationOverride: Vector2 = Vector2(0, 0)):
 	if Type == "Num":
 		
 		var CardInstance = NumCard.instantiate()
