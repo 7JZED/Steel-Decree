@@ -26,20 +26,20 @@ func _ready() -> void:
 			FriendlyBase = i
 
 func _MainLoop():
-	var SelectedCards: Array = GetHighestBlueCards()
 	print("---------------------------------------------------------------------")
 	print("ai cycle begin")
 	if GetHighestBlueCards() == []:
+
 		print("No cards to work with, spawning cards")
 		CardManager.CreateCard(10, "Num", "Blue", false)
 		SignalManager.ActionPerformed.emit("NewCard")
 		CardManager.CreateCard(10, "Num", "Blue", false)
 		SignalManager.ActionPerformed.emit("NewCard")
+	var SelectedCards: Array = GetHighestBlueCards()
 	if GetHighestBlueCards() != []:
 		print("Cards found, starting turn")
 		#grabs top 5 cards
 		SelectedCards = SelectedCards.slice(0, 5)
-
 		#intial attacking
 		for i in SelectedCards.size():
 			print("AI loop")
@@ -48,29 +48,26 @@ func _MainLoop():
 				SignalManager.AITurnPassoff.emit(SelectedCards[i])
 			else:
 				break
-		print("No cards to work with, spawning cards")
-		CardManager.CreateCard(10, "Num", "Blue", false)
-		CardManager.CreateCard(10, "Num", "Blue", false)
-		
-		
-		
+
 
 ## ai turn runoff
 	if CardManager.TurnCount >= 0:
 		for turn in CardManager.TurnCount:
 			print("---------------------------------------------------------------------")
 			print("Ai Turn Runoff")
-			print("turns left" + str(CardManager.TurnCount))
+			print("turns left " + str(CardManager.TurnCount))
 			SelectedCards.shuffle()
 			for i in GetHighestRedCards():
 				## checks to see if the base is in danger
 				if BaseDangerList.size() == 0:
 					SignalManager.AITurnPassoff.emit(SelectedCards.front())
-					print("chose" + str(i)+ "to perform next move")
+					print("chose " + str(i)+ " to perform next move")
 				else:
 					if randi_range(1,3) == 1:
+						print("test1")
 						CardManager.CreateCard(10, "Num", "Blue", false)
 					else:
+						print("test2")
 						SignalManager.AITurnPassoff.emit(SelectedCards.front())
 
 #region dont open dis cuh its legacy broooo
@@ -108,7 +105,6 @@ func GetHighestRedCards():
 				PrevHighH = node.get("CardHealth")
 			elif node.get("CardHealth") == PrevHighH:
 				PrevHighNodes.append(node)
-	print(PrevHighNodes)
 	return PrevHighNodes
 
 func GetHighestBlueCards():
@@ -122,5 +118,4 @@ func GetHighestBlueCards():
 				PrevHighH = node.get("CardHealth")
 			elif node.get("CardHealth") == PrevHighH:
 				PrevHighNodes.append(node)
-	print(PrevHighNodes)
 	return PrevHighNodes
