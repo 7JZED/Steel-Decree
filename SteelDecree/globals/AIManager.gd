@@ -92,7 +92,6 @@ func _InfoRequest(DataRequested):
 	if DataRequested == "RedHighest":
 		AICardInfoPassoff.emit(GetHighestRedCards)
 
-
 # RE USABLE FUNCS --------------------------------------------------------------
 func GetHighestRedCards():
 	var Nodes = get_tree().get_nodes_in_group("Red")

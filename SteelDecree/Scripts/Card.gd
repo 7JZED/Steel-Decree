@@ -36,9 +36,9 @@ signal AttackReceiverSignal(IDOverride: int)
 func _ready() -> void:
 	
 	#sets the card health etc to the card type
-	TypeLabel.text = str(CardType)
+	$MouseDetector/TypeLabel.text = str(CardType)
 	CardHealth = CardType
-	$"Sprite2D/ID label".text = str(CardID)
+	$"MouseDetector/ID label".text = str(CardID)
 	
 	#add to groups for ai
 	add_to_group(str(CardHealth))
