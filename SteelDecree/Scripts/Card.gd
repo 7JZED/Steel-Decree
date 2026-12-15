@@ -23,6 +23,7 @@ var Selected
 #movement
 signal MoveInit
 signal MoveLock(Moveable)
+signal WaterMoveLockSend
 var MovementStatus = true
 var PointDistance = 0
 var SelectedCords = Vector2(0,0)
@@ -78,6 +79,7 @@ func _process(_delta: float) -> void:
 	if CardManager.CurrentSelectedCard == self and PointDistance < 150:
 		$MovementPotentialIndicator.set_point_position(1, $MovementPotentialIndicator.to_local(SelectedCords))
 
+
 func _unhandled_input(_event: InputEvent) -> void:
 	# selects cords
 	if Input.is_action_just_pressed("SelectionMouse"):
@@ -89,7 +91,6 @@ func _unhandled_input(_event: InputEvent) -> void:
 		$MovementPotentialIndicator.visible = false
 	if CardManager.CurrentSelectedCard == self:
 		$MovementPotentialIndicator.set_point_position(1, $MovementPotentialIndicator.to_local(SelectedCords))
-
 # ATTCK MECAHNICS --------------------------------------------------------------
 
 #attacker
