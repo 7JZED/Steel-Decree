@@ -9,16 +9,16 @@ var CardHealth
 var Team
 
 #AI
+signal AITurnPassoff
 signal AICollsionCarrier(send) # prolly useless
 var ActiveCards:Dictionary = {}
-signal AITurnPassoff
 
 # inter card cordination
 signal ActionPerformed
 
 #selection
-var Selected
 signal NewSelection
+var Selected
 
 #movement
 signal MoveInit
@@ -30,8 +30,8 @@ var SelectedCords = Vector2(0,0)
 #attack
 signal AttackInit(IDOverride: int)
 signal TargetSelect(ID)
-var AttackMode: bool = false
 signal AttackReceiverSignal(IDOverride: int)
+var AttackMode: bool = false
 
 func _ready() -> void:
 	
@@ -52,6 +52,7 @@ func _ready() -> void:
 	SignalManager.AITurnPassoff.connect(AIAttack)
 	SignalManager.AttackReceiverSignal.connect(AttackReceiver)
 	SignalManager.MoveLock.connect(_MoveLock)
+	SignalManager.WaterMoveLockSend.connect(WaterMoveLock)
 
 	#telemtry
 	print("---------------------------------------------------------------------")
@@ -77,7 +78,7 @@ func _process(_delta: float) -> void:
 	if CardManager.CurrentSelectedCard == self and PointDistance < 150:
 		$MovementPotentialIndicator.set_point_position(1, $MovementPotentialIndicator.to_local(SelectedCords))
 
-func _unhandled_input(event: InputEvent) -> void:
+func _unhandled_input(_event: InputEvent) -> void:
 	# selects cords
 	if Input.is_action_just_pressed("SelectionMouse"):
 		SelectedCords = get_global_mouse_position()
@@ -88,7 +89,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		$MovementPotentialIndicator.visible = false
 	if CardManager.CurrentSelectedCard == self:
 		$MovementPotentialIndicator.set_point_position(1, $MovementPotentialIndicator.to_local(SelectedCords))
-
 
 # ATTCK MECAHNICS --------------------------------------------------------------
 
@@ -117,17 +117,29 @@ func AttackReceiver(IDOverride: int = -1):
 	AttackMode = false
 	add_to_group(str(CardHealth))
 
+
+
 #Movement ----------------------------------------------------------------------
+var LastPosition
 func _Move():
 	if CardManager.CurrentSelectedCard == self and PointDistance < 150 and Team == CardManager.CurrentPlayingTeam and MovementStatus == true:
+		LastPosition = global_position
 		global_position = SelectedCords
+		TweenMove(3, LastPosition)
 		SignalManager.ActionPerformed.emit("Normal")
 
-func _MoveLock(Moveable):
+func _MoveLock(Moveable: bool = true):
 	if Moveable == true:
 		MovementStatus = Moveable
 	if Moveable == false:
 		MovementStatus = Moveable
+
+func WaterMoveLock():
+	TweenMove(1, LastPosition)
+
+func TweenMove(TimeElapse, EndPoint):
+	var Tweenvar = create_tween()
+	Tweenvar.tween_property(self, "global_position", EndPoint, TimeElapse)
 
 #selection detection(rhyme not intended) ---------------------------------------
 func _on_area_2d_selection() -> void:

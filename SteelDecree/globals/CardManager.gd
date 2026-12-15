@@ -25,7 +25,7 @@ var IDNum = 2
 var BackLineR: int = -150
 var BackLineB: int = 1400
 # lambda cuz it kinda made more sense
-var BackLineRange =func():
+var BackLineRange = func():
 	return randi_range(300, 1500)
 
 #selecttion
@@ -42,7 +42,6 @@ func _ready() -> void:
 
 func _AttackInit():
 	pass
-
 
 #cheats are here
 func _input(event: InputEvent) -> void:
