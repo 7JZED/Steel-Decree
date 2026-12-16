@@ -1,13 +1,12 @@
 extends Camera2D
 
-
+signal CameraJump(JumpPosition)
 var MoveSpeed: float = 4.5 
 var ZoomTarget: Vector2 = Vector2(1,1)
 var ZoomSpeed = 5
 
 func _ready() -> void:
-	pass
-
+	SignalManager.CameraJump.connect(Jump)
 
 func _process(delta: float) -> void:
 	#camera movement
@@ -29,3 +28,6 @@ func _unhandled_input(event: InputEvent) -> void:
 		ZoomTarget -= Vector2(.05,.05)
 	ZoomTarget.x = clamp(ZoomTarget.x,.7,3)
 	ZoomTarget.y = clamp(ZoomTarget.y,.7,3)
+
+func Jump(JumpPosition):
+	position = JumpPosition

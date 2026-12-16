@@ -59,4 +59,3 @@ func AIInfo():
 	for i in AiManager.GetHighestRedCards():
 		if global_position.distance_squared_to(i.global_position) <= 200:
 			AiManager.BaseDangerList.append(i)
-			
