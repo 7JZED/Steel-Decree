@@ -29,7 +29,7 @@ texture = ExtResource("3_akdgq")
 script = ExtResource("4_fc4l0")
 
 [node name="Area2D" type="Area2D" parent="CordSelectionMarker" unique_id=1192113536]
-collision_layer = 2
+collision_layer = 8
 collision_mask = 2
 script = ExtResource("5_akdgq")
 
@@ -49,7 +49,7 @@ script = ExtResource("5_vyfiw")
 [node name="WaterCollsionBlock" type="Area2D" parent="." unique_id=827338472]
 position = Vector2(-275, 297)
 collision_layer = 2
-collision_mask = 2
+collision_mask = 0
 
 [node name="CollisionPolygon2D" type="CollisionPolygon2D" parent="WaterCollsionBlock" unique_id=1005958614]
 position = Vector2(-48.90069, 542.7315)

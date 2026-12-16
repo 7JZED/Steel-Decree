@@ -18,6 +18,5 @@ func _on_mouse_entered() -> void:
 func _on_mouse_exited() -> void:
 	MouseState = false
 
-
 func _on_area_entered(area: Area2D) -> void:
 	SignalManager.WaterMoveLockSend.emit()

@@ -37,9 +37,9 @@ var AttackMode: bool = false
 func _ready() -> void:
 	
 	#sets the card health etc to the card type
-	$MouseDetector/TypeLabel.text = str(CardType)
+	$Body/TypeLabel.text = str(CardType)
 	CardHealth = CardType
-	$"MouseDetector/ID label".text = str(CardID)
+	$"Body/ID label".text = str(CardID)
 	
 	#add to groups for ai
 	add_to_group(str(CardHealth))
@@ -126,7 +126,6 @@ func _Move():
 	if CardManager.CurrentSelectedCard == self and PointDistance < 150 and Team == CardManager.CurrentPlayingTeam and MovementStatus == true:
 		LastPosition = global_position
 		global_position = SelectedCords
-		TweenMove(3, LastPosition)
 		SignalManager.ActionPerformed.emit("Normal")
 
 func _MoveLock(Moveable: bool = true):
@@ -164,6 +163,7 @@ func Action():
 
 ## AI ONLY ---------------------------------------------------------------------
 func AIAttack(SelectedCards):
+	AiManager.AITurn(position)
 	if SelectedCards == self:
 		if FindCloseCards() == []:
 			print("---------------------------------------------------------------------")
