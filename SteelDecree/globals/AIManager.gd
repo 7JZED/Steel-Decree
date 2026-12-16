@@ -29,7 +29,6 @@ func _MainLoop():
 	print("---------------------------------------------------------------------")
 	print("ai cycle begin")
 	if GetHighestBlueCards() == []:
-
 		print("No cards to work with, spawning cards")
 		CardManager.CreateCard(10, "Num", "Blue", false)
 		SignalManager.ActionPerformed.emit("NewCard")
@@ -86,6 +85,7 @@ func _NewData(send):
 		#print("---------------------------------------------------------------------")
 		#print("NEW AI COLLISION DATA")
 		#print(JSON.stringify(ActiveCards, "\t"))
+
 #endregion
 
 func _InfoRequest(DataRequested):
@@ -118,3 +118,7 @@ func GetHighestBlueCards():
 			elif node.get("CardHealth") == PrevHighH:
 				PrevHighNodes.append(node)
 	return PrevHighNodes
+
+func AITurn(CamJump):
+	SignalManager.CameraJump.emit(CamJump)
+	get_tree().create_timer(2).timeout

@@ -13,3 +13,4 @@ signal AICardInfoRequest
 signal AttackReceiverSignal
 signal MoveLock
 signal WaterMoveLockSend
+signal CameraJump
