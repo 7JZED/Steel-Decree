@@ -114,7 +114,7 @@ func AttackReceiver(IDOverride: int = -1):
 		ReceivingID = await SignalManager.TargetSelect
 	if ReceivingID == CardID and CardManager.AttackingTeam != Team and PointDistance <= 200 or (ReceivingID == CardID):
 		CardHealth = CardHealth - CardManager.AttackingNum
-		$Sprite2D/Label.text = str(CardHealth)
+		$Body/Label.text = str(CardHealth)
 	AttackMode = false
 	add_to_group(str(CardHealth))
 
