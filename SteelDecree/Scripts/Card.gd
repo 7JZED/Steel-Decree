@@ -1,6 +1,7 @@
 extends Node2D
 
-@onready var TypeLabel = $Sprite2D/Label
+@onready var TypeLabel = $Body/TypeLabel
+@onready
 
 #given when card is made
 var CardID: int 
@@ -37,7 +38,7 @@ var AttackMode: bool = false
 func _ready() -> void:
 	
 	#sets the card health etc to the card type
-	$Body/TypeLabel.text = str(CardType)
+	TypeLabel.text = str(CardType)
 	CardHealth = CardType
 	$"Body/ID label".text = str(CardID)
 	
@@ -114,7 +115,6 @@ func AttackReceiver(IDOverride: int = -1):
 		ReceivingID = await SignalManager.TargetSelect
 	if ReceivingID == CardID and CardManager.AttackingTeam != Team and PointDistance <= 200 or (ReceivingID == CardID):
 		CardHealth = CardHealth - CardManager.AttackingNum
-		$Body/Label.text = str(CardHealth)
 	AttackMode = false
 	add_to_group(str(CardHealth))
 

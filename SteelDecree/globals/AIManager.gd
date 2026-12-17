@@ -44,6 +44,7 @@ func _MainLoop():
 			print("AI loop")
 			#checks if they exist to prevent errors
 			if SelectedCards.size() > i:
+				AITurn(SelectedCards[i].position)
 				SignalManager.AITurnPassoff.emit(SelectedCards[i])
 			else:
 				break
@@ -65,6 +66,7 @@ func _MainLoop():
 					if randi_range(1,3) == 1:
 						CardManager.CreateCard(10, "Num", "Blue", false)
 					else:
+						AITurn(SelectedCards.front())
 						SignalManager.AITurnPassoff.emit(SelectedCards.front())
 
 #region dont open dis cuh its legacy broooo
@@ -119,4 +121,4 @@ func GetHighestBlueCards():
 
 func AITurn(CamJump):
 	SignalManager.CameraJump.emit(CamJump)
-	get_tree().create_timer(2).timeout
+	await get_tree().create_timer(2).timeout
