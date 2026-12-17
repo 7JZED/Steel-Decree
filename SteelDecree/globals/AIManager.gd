@@ -63,10 +63,8 @@ func _MainLoop():
 					print("chose " + str(i)+ " to perform next move")
 				else:
 					if randi_range(1,3) == 1:
-						print("test1")
 						CardManager.CreateCard(10, "Num", "Blue", false)
 					else:
-						print("test2")
 						SignalManager.AITurnPassoff.emit(SelectedCards.front())
 
 #region dont open dis cuh its legacy broooo
