@@ -58,15 +58,15 @@ func _MainLoop():
 			print("turns left " + str(CardManager.TurnCount))
 			SelectedCards.shuffle()
 			for i in GetHighestRedCards():
-				## checks to see if the base is in danger
-				if BaseDangerList.size() == 0:
+				if BaseDangerList.size() == 0: ## checks to see if the base is in danger
 					SignalManager.AITurnPassoff.emit(SelectedCards.front())
 					print("chose " + str(i)+ " to perform next move")
 				else:
-					if randi_range(1,3) == 1:
-						CardManager.CreateCard(10, "Num", "Blue", false)
+					if randi_range(1,3) == 1: #random cahcne to spawn card
+						CardManager.CreateCard(randi_range(1, 10), "Num", "Blue")
+						await AITurn(Vector2(1115, 1400))
 					else:
-						SignalManager.AITurnPassoff.emit(SelectedCards.front())
+						SignalManager.AITurnPassoff.emit(SelectedCards.front()) #regular passoff
 						await AITurn(SelectedCards.front())
 
 #region dont open dis cuh its legacy broooo
