@@ -163,7 +163,6 @@ func Action():
 
 ## AI ONLY ---------------------------------------------------------------------
 func AIAttack(SelectedCards):
-	AiManager.AITurn(position)
 	if SelectedCards == self:
 		if FindCloseCards() == []:
 			print("---------------------------------------------------------------------")
