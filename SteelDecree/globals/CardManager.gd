@@ -70,7 +70,7 @@ func _NewCard(CNum):
 		SignalManager.ActionPerformed.emit("NewCard")
 		CreateCard(CNum, "Num", CurrentPlayingTeam)
 
-func _TurnPass(ActionPerformed: String):
+func _TurnPass(ActionPerformed: String = "Normal"):
 	if ActionPerformed == "NewCard":
 		TurnCount = TurnCount - 2
 	if ActionPerformed == "Normal":

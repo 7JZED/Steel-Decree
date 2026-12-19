@@ -1,7 +1,6 @@
 extends Node2D
 
 @onready var TypeLabel = $Body/TypeLabel
-@onready
 
 #given when card is made
 var CardID: int 
@@ -118,10 +117,9 @@ func AttackReceiver(IDOverride: int = -1):
 	AttackMode = false
 	add_to_group(str(CardHealth))
 
-
-
 #Movement ----------------------------------------------------------------------
 var LastPosition
+
 func _Move():
 	if CardManager.CurrentSelectedCard == self and PointDistance < 150 and Team == CardManager.CurrentPlayingTeam and MovementStatus == true:
 		LastPosition = global_position
@@ -136,6 +134,7 @@ func _MoveLock(Moveable: bool = true):
 
 func WaterMoveLock():
 	TweenMove(1, LastPosition)
+	CardManager.TurnCount += 1
 
 func TweenMove(TimeElapse, EndPoint):
 	var Tweenvar = create_tween()
@@ -160,14 +159,13 @@ func Action():
 	if CardManager.CurrentPlayingTeam != Team:
 		NewSelection.emit()
 
-
 ## AI ONLY ---------------------------------------------------------------------
 func AIAttack(SelectedCards):
 	if SelectedCards == self:
 		if FindCloseCards() == []:
 			print("---------------------------------------------------------------------")
 			print("AI MOVE")
-			
+			CardManager._TurnPass("Normal")
 			var MovementTarget: Vector2 = AiManager.EnemyBase.position
 			position = position.move_toward(MovementTarget, 200)
 		else:
